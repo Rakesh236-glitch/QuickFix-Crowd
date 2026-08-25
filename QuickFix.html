@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>QuickFix-Crowd | Report Local Issues. Fix Them Together.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>QuickFix<span class="logo-accent">-Crowd</span></h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#report" class="nav-link">Report Issue</a>
+                    <a href="#issues" class="nav-link">View Issues</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#emergency" class="nav-link emergency-nav">🚨 Emergency</a>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="user-profile-btn" id="userProfileBtn">
+                            <span class="user-avatar">👤</span>
+                            <span class="user-name" id="userNameDisplay"></span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#profile" class="dropdown-item">My Profile</a>
+                            <a href="#my-issues" class="dropdown-item">My Issues</a>
+                            <button class="dropdown-item logout-btn" id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-login" id="loginBtn">Login / Sign Up</button>
+                </nav>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Report Local Issues.<br>Fix Them Together.</h1>
+                <p class="hero-subtitle">Join your community in identifying and prioritizing local problems. Together, we can make our neighborhoods better.</p>
+                <div class="hero-buttons">
+                    <a href="#report" class="btn btn-primary">Report an Issue</a>
+                    <a href="#issues" class="btn btn-secondary">View Issues</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Issue Section -->
+    <section id="report" class="report-section">
+        <div class="container">
+            <h2 class="section-title">Report an Issue</h2>
+            <p class="section-subtitle">Help your community by reporting local problems that need attention.</p>
+            
+            <form id="issueForm" class="issue-form">
+                <div class="form-group">
+                    <label for="issueTitle">Issue Title *</label>
+                    <input type="text" id="issueTitle" name="title" placeholder="e.g., Pothole on Main Street" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="pothole">Pothole</option>
+                        <option value="garbage">Garbage/Waste</option>
+                        <option value="water">Water Leak</option>
+                        <option value="streetlight">Broken Streetlight</option>
+                        <option value="safety">Safety Concern</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Provide details about the issue, its location, and why it needs attention..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location" placeholder="e.g., Main Street, near City Park" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Photo (Optional)</label>
+                    <div class="photo-options">
+                        <button type="button" class="btn btn-secondary btn-camera" id="openCameraBtn">
+                            📷 Take Photo with Webcam
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-upload" id="uploadFileBtn">
+                            📁 Upload from Device
+                        </button>
+                        <input type="file" id="photo" name="photo" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <!-- Webcam Interface -->
+                    <div id="webcamContainer" class="webcam-container" style="display: none;">
+                        <video id="webcamVideo" autoplay playsinline></video>
+                        <canvas id="webcamCanvas" style="display: none;"></canvas>
+                        <div class="webcam-controls">
+                            <button type="button" class="btn btn-primary" id="captureBtn">Capture Photo</button>
+                            <button type="button" class="btn btn-secondary" id="cancelWebcamBtn">Cancel</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <img id="previewImage" src="" alt="Preview">
+                        <button type="button" class="btn-remove-image" id="removeImageBtn" aria-label="Remove image">×</button>
+                    </div>
+                    
+                    <small class="form-hint">Take a photo with your webcam or upload an existing image</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit">Submit Issue</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Issues Feed Section -->
+    <section id="issues" class="issues-section">
+        <div class="container">
+            <h2 class="section-title">Reported Issues</h2>
+            <p class="section-subtitle">See what issues your community has reported and show your support.</p>
+            
+            <div class="filter-bar">
+                <label class="issue-search-label" for="issueSearch">Search issues</label>
+                <input type="search" id="issueSearch" class="issue-search" placeholder="Search by title, location, or category">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                <button class="filter-btn" data-filter="resolved">Resolved</button>
+            </div>
+
+            <div class="issues-grid" id="issuesGrid">
+                <!-- Issues will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About QuickFix-Crowd</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro">QuickFix-Crowd is a community-driven platform that empowers citizens to report local issues and work together to prioritize and resolve them.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>We believe that communities thrive when residents actively participate in improving their neighborhoods. QuickFix-Crowd provides a transparent, accessible way for people to report problems like potholes, garbage, water leaks, broken streetlights, and safety concerns.</p>
+                    
+                    <h3>How It Works</h3>
+                    <ul class="about-list">
+                        <li><strong>Report:</strong> Community members report local issues with photos and descriptions</li>
+                        <li><strong>Prioritize:</strong> The crowd shows support for issues that matter most</li>
+                        <li><strong>Track:</strong> Monitor the status of reported issues in real-time</li>
+                        <li><strong>Resolve:</strong> Work together with local authorities to fix problems</li>
+                    </ul>
+                    
+                    <h3>Community Impact</h3>
+                    <p>Since our launch, we've helped communities identify and resolve hundreds of local issues. Every report matters, and together we're building cleaner, safer, and more livable neighborhoods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section id="emergency" class="emergency-section">
+        <div class="container">
+            <h2 class="section-title">Emergency Contacts</h2>
+            <p class="section-subtitle">In case of emergency, contact these services immediately.</p>
+            
+            <div class="emergency-grid">
+                <div class="emergency-card police">
+                    <div class="emergency-icon">🚔</div>
+                    <h3>Police Emergency</h3>
+                    <p class="emergency-location">Greater Noida</p>
+                    <a href="tel:112" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 112
+                    </a>
+                    <p class="emergency-note">24/7 Emergency Response</p>
+                </div>
+
+                <div class="emergency-card ambulance">
+                    <div class="emergency-icon">🚑</div>
+                    <h3>Medical Emergency</h3>
+                    <p class="emergency-location">Ambulance</p>
+                    <a href="tel:108" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 108
+                    </a>
+                    <p class="emergency-note">Medical Emergency Service</p>
+                </div>
+
+                <div class="emergency-card fire">
+                    <div class="emergency-icon">🚒</div>
+                    <h3>Fire Emergency</h3>
+                    <p class="emergency-location">Fire Department</p>
+                    <a href="tel:101" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 101
+                    </a>
+                    <p class="emergency-note">Fire & Rescue Service</p>
+                </div>
+
+                <div class="emergency-card women">
+                    <div class="emergency-icon">🛡️</div>
+                    <h3>Women's Helpline</h3>
+                    <p class="emergency-location">24/7 Support</p>
+                    <a href="tel:1091" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 1091
+                    </a>
+                    <p class="emergency-note">Women Safety Helpline</p>
+                </div>
+
+                <div class="emergency-card child">
+                    <div class="emergency-icon">👶</div>
+                    <h3>Child Helpline</h3>
+                    <p class="emergency-location">Child Protection</p>
+                    <a href="tel:1098" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 1098
+                    </a>
+                    <p class="emergency-note">Child Emergency Service</p>
+                </div>
+
+                <div class="emergency-card disaster">
+                    <div class="emergency-icon">⚠️</div>
+                    <h3>Disaster Management</h3>
+                    <p class="emergency-location">NDMA</p>
+                    <a href="tel:1078" class="emergency-call-btn">
+                        <span class="call-icon">📞</span>
+                        Call 1078
+                    </a>
+                    <p class="emergency-note">Disaster Relief</p>
+                </div>
+            </div>
+
+            <div class="emergency-warning">
+                <p>⚠️ <strong>Important:</strong> Only use emergency numbers for genuine emergencies. Misuse of emergency services is a punishable offense.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div class="auth-form active" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <p class="auth-subtitle">Login to your account</p>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Email *</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="Enter your email (e.g., user@gmail.com)" required>
+                        </div>
+                        <div class="form-group password-group">
+                            <label for="loginPassword">Password *</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="toggleLoginPassword" aria-label="Toggle password visibility">
+                                    <span class="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    <p class="auth-switch">
+                        Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                    </p>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="auth-form" id="signupForm">
+                    <h2>Create Account</h2>
+                    <p class="auth-subtitle">Join QuickFix-Crowd today</p>
+                    <form id="signupFormElement">
+                        <div class="form-group">
+                            <label for="signupName">Full Name *</label>
+                            <input type="text" id="signupName" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email *</label>
+                            <input type="email" id="signupEmail" name="email" placeholder="Enter your email (e.g., user@gmail.com)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPhone">Phone Number *</label>
+                            <input type="tel" id="signupPhone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group password-group">
+                            <label for="signupPassword">Password *</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="signupPassword" name="password" placeholder="Create a password" required minlength="6">
+                                <button type="button" class="password-toggle" id="toggleSignupPassword" aria-label="Toggle password visibility">
+                                    <span class="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                            <small class="form-hint">Minimum 6 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupLocation">Location (Optional)</label>
+                            <input type="text" id="signupLocation" name="location" placeholder="e.g., Greater Noida">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account? <a href="#" id="showLogin">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 id="profileName"></h3>
+                        <p class="profile-email" id="profileEmail"></p>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-label">Phone:</span>
+                            <span class="info-value" id="profilePhone"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Location:</span>
+                            <span class="info-value" id="profileLocation"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Member Since:</span>
+                            <span class="info-value" id="profileJoinDate"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Issues Reported:</span>
+                            <span class="info-value" id="profileIssuesCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Issues Section -->
+    <section id="my-issues" class="my-issues-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">My Reported Issues</h2>
+            <p class="section-subtitle">Track the status of issues you've reported</p>
+            <div class="issues-grid" id="myIssuesGrid">
+                <!-- User's issues will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Emergency Button -->
+    <button class="floating-emergency-btn" id="floatingEmergencyBtn" aria-label="Emergency Contacts">
+        <span class="emergency-icon-large">🚨</span>
+        <span class="emergency-text">Emergency</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>QuickFix-Crowd</h3>
+                    <p>Empowering communities to fix local issues together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#report">Report Issue</a></li>
+                        <li><a href="#issues">View Issues</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="Email">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickFix-Crowd. Built for community impact.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
